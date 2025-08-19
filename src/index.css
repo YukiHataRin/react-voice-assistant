@@ -1,0 +1,47 @@
+/* 步驟 1: 匯入 Tailwind CSS v4 核心 */
+@import "tailwindcss";
+
+/* 步驟 2: 使用 @theme 指令定義您的設計系統 */
+@theme {
+  /* 定義顏色，Tailwind 會自動產生 bg-primary, text-primary 等 class */
+  --color-primary: #0d7ff2;
+  --color-surface: #1e1e1e;
+  --color-background: #121212;
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #bdbdbd;
+  --color-accent: #0d7ff2;
+
+  /* 定義字體，Tailwind 會將其應用到 font-sans class */
+  --font-sans: 'Noto Sans TC', 'Space Grotesk', sans-serif;
+}
+
+/* 步驟 3: 添加您自己的自訂樣式，例如動畫 */
+@keyframes ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.7; /* 調整起始不透明度 */
+  }
+  to {
+    transform: scale(1.6); /* ✨ 增加擴散範圍 */
+    opacity: 0;
+  }
+}
+
+/* 更新 listening-animation 來產生漣漪效果 */
+.listening-animation {
+  position: relative; /* 為了讓偽元素可以定位 */
+}
+
+.listening-animation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: transparent; /* 將背景設為透明 */
+  border: 3px solid var(--color-primary); /* 改用邊框來呈現漣漪 */
+  animation: ripple 1.5s ease-out infinite; /* 應用漣漪動畫 */
+  /* ✨ 移除 z-index: -1; */
+}
