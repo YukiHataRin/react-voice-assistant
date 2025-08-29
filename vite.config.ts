@@ -8,4 +8,12 @@ export default defineConfig({
     react(),
     tailwindcss(), // 直接將外掛加入到 plugins 陣列
   ],
+
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    allowedHosts: [
+      'test.hatarinlab.com'
+    ]
+  }
 })
