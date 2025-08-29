@@ -25,6 +25,8 @@ export const useSpeechRecognition = () => {
   const [ttsQueue, setTtsQueue] = useState<string[]>([]);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const sentenceBufferRef = useRef<string>('');
+  const isGeneratingRef = useRef(isGenerating);
+  isGeneratingRef.current = isGenerating;
 
   // --- 處理 TTS 播放佇列 ---
   useEffect(() => {
@@ -170,7 +172,8 @@ export const useSpeechRecognition = () => {
 
     recognition.onend = () => {
       setIsListening(false);
-      if (!isGenerating) {
+      // 使用 ref 來取得最新的 isGenerating 狀態，避免 stale closure
+      if (!isGeneratingRef.current) {
         setStatusMessage('點擊說話');
       }
     };
@@ -190,10 +193,11 @@ export const useSpeechRecognition = () => {
 
     recognitionRef.current = recognition;
 
+    // 這個 cleanup function 只會在 component unmount 時執行
     return () => {
       window.speechSynthesis.cancel();
     }
-  }, [isGenerating]);
+  }, []); // <-- 移除 isGenerating 依賴，只在 mount 時執行一次
 
   const startListening = () => {
     if (isListening || isGenerating || !recognitionRef.current) return;
